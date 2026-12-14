@@ -54,3 +54,56 @@ document.querySelectorAll(".header-actions .search").forEach((form) => {
   });
 });
 document.querySelectorAll(".footer-search").forEach((f) => f.addEventListener("submit", (e) => e.preventDefault()));
+
+// Ссылки на профили врачей в блоке «Наша команда» на страницах услуг
+(async function linkServiceTeamCards() {
+  const page = location.pathname.split("/").pop() || "index.html";
+
+  if (page === "index.html" || page === "team.html") return;
+
+  const teamGrid = document.querySelector("#team-grid");
+  if (!teamGrid) return;
+
+  try {
+    const indexUrl = new URL("index.html", location.href);
+    const response = await fetch(indexUrl);
+
+    if (!response.ok) return;
+
+    const indexHtml = await response.text();
+    const indexDocument = new DOMParser().parseFromString(indexHtml, "text/html");
+    const profileByPhoto = new Map();
+
+    indexDocument.querySelectorAll("#team-grid .doctor").forEach((card) => {
+      const image = card.querySelector(".doctor-photo img");
+      const profileLink = card.querySelector("a.doctor-link");
+
+      if (!image || !profileLink) return;
+
+      const imagePath = new URL(image.getAttribute("src"), indexUrl).pathname;
+      profileByPhoto.set(imagePath, profileLink.getAttribute("href"));
+    });
+
+    teamGrid.querySelectorAll(".doctor").forEach((card) => {
+      if (card.querySelector("a.doctor-link")) return;
+
+      const image = card.querySelector(".doctor-photo img");
+      if (!image) return;
+
+      const imagePath = new URL(image.getAttribute("src"), location.href).pathname;
+      const profileHref = profileByPhoto.get(imagePath);
+      if (!profileHref) return;
+
+      const name = card.querySelector("h3")?.textContent.trim() || "враче";
+      const link = document.createElement("a");
+
+      link.className = "doctor-link";
+      link.href = profileHref;
+      link.setAttribute("aria-label", `Подробнее о враче ${name}`);
+
+      card.prepend(link);
+    });
+  } catch (error) {
+    console.warn("Не удалось добавить ссылки на профили врачей:", error);
+  }
+})();
