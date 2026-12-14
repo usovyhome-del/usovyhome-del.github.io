@@ -167,6 +167,10 @@ caseTabs.forEach((tab) =>
     renderWorks();
   })
 );
+
+const firstTopicTab = caseTabs.find((tab) => tab.dataset.caseFilter !== "all");
+if (firstTopicTab) firstTopicTab.click();
+
 if (worksTrack && worksDots && worksPrev && worksNext) {
   worksPrev.addEventListener("click", () => worksTrack.scrollBy({ left: -worksStep(), behavior: "smooth" }));
   worksNext.addEventListener("click", () => worksTrack.scrollBy({ left: worksStep(), behavior: "smooth" }));
