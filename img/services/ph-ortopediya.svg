@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img">
+  <rect width="1280" height="720" fill="#dfeaf4"/>
+  <g fill="none" stroke="#a9c6df" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="240" y="150" width="800" height="420" rx="26" stroke-dasharray="22 18"/>
+    <path d="M470 300 L470 250 L570 250 L570 470 L470 470 L470 400"/>
+    <path d="M610 470 V250 L710 470 V250"/>
+    <circle cx="880" cy="300" r="46"/><path d="M914 334 L980 400"/>
+  </g>
+  <text x="640" y="646" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#8fb0cc">Фото: ортопедический приём — заглушка</text>
+</svg>
