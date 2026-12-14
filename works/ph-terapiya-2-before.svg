@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img">
-  <rect width="1200" height="600" fill="#dfeaf4"/>
-  <g fill="none" stroke="#a9c6df" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="180" y="110" width="840" height="330" rx="24" stroke-dasharray="20 16"/>
-    <path d="M600 200 C575 200 565 182 542 182 C512 182 496 205 496 240 C496 275 512 288 520 318 C527 344 534 372 552 372 C570 372 572 344 600 344 C628 344 630 372 648 372 C666 372 673 344 680 318 C688 288 704 275 704 240 C704 205 688 182 658 182 C635 182 625 200 600 200 Z"/>
-  </g>
-  <text x="600" y="520" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#8fb0cc">Фото «до» — заглушка</text>
-</svg>
