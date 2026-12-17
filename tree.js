@@ -59,8 +59,8 @@
   });
 
   // 5. Карточки: листик в углу
-  //$$(".service-card, .article-card, .contact-list li").forEach((c) => leaf("vt-card", c));
-  //$$(".doctor-photo").forEach((p) => { p.style.position = "relative"; leaf("vt-card", p); });
+  $$(".service-card, .article-card").forEach((c) => leaf("vt-card", c));
+  $$(".doctor-photo").forEach((p) => { p.style.position = "relative"; leaf("vt-card", p); });
   // 6. Отзывы и карточки «как это работает»
   $$(".review, .how-card").forEach((c) => leaf("vt-quote-leaf", c));
 
