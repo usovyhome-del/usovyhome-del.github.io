@@ -806,3 +806,9 @@ figure { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .service-card:has(.service-card-main) { transition: none; }
 }
+
+@media (min-width: 901px) {
+  #contacts .contacts-grid > .contact-list {
+    margin-top: 0;
+  }
+}
