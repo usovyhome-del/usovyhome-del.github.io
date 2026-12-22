@@ -808,7 +808,7 @@ figure { margin: 0; }
 }
 
 @media (min-width: 901px) {
-  #contacts .contacts-grid > .contact-list {
-    margin-top: 0;
+  #contacts .contacts-grid > .map-img {
+    margin-top: 20px;
   }
 }
